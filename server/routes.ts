@@ -50,15 +50,21 @@ export async function registerRoutes(
       const timeout = setTimeout(() => controller.abort(), 15000);
       const response = await fetch("https://www.fortebet.ug/api/web/v1/virtual-soccer/offer", {
         signal: controller.signal,
-        headers: { 'User-Agent': 'Mozilla/5.0' }
+        headers: { 
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+          'Accept': 'application/json'
+        }
       });
       clearTimeout(timeout);
-      if (!response.ok) throw new Error(`Virtual offer HTTP ${response.status}`);
+      if (!response.ok) {
+        console.error(`Virtual offer upstream error: ${response.status} ${response.statusText}`);
+        return res.status(response.status).json({ message: `Virtual offer HTTP ${response.status}` });
+      }
       const data = await response.json();
       res.json(data);
-    } catch (err) {
+    } catch (err: any) {
       console.error("Virtual offer proxy error:", err);
-      res.status(500).json({ message: "Failed to fetch virtual offer" });
+      res.status(500).json({ message: "Failed to fetch virtual offer", error: err.message });
     }
   });
 
@@ -83,13 +89,16 @@ export async function registerRoutes(
         const fetchRes = await fetch(target, { 
           headers: { 
             'Accept': 'application/json',
-            'User-Agent': 'Mozilla/5.0'
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
           },
           signal: controller.signal 
         });
         clearTimeout(timeout);
         
-        if (!fetchRes.ok) throw new Error(`Betika HTTP ${fetchRes.status}`);
+        if (!fetchRes.ok) {
+           console.error(`Betika upstream error: ${fetchRes.status}`);
+           throw new Error(`Betika HTTP ${fetchRes.status}`);
+        }
         data = await fetchRes.json();
         lastSuccessfulBetikaSnapshot = { fetchedAt: Date.now(), payload: data };
       } catch (e) {
@@ -99,7 +108,7 @@ export async function registerRoutes(
           if (filterReal) payload = filterSnapshotToReal(payload);
           return res.json({ _fallback: true, fetchedAt: lastSuccessfulBetikaSnapshot.fetchedAt, data: payload });
         }
-        throw e;
+        return res.status(502).json({ message: 'Failed to fetch betika live matches from upstream' });
       }
 
       if (filterReal) data = filterSnapshotToReal(data);
@@ -147,7 +156,14 @@ export async function registerRoutes(
 
   app.get("/api/proxy/virtual-timing", async (_req, res) => {
     try {
-      const response = await fetch("https://zweb4ug.com/forteugvideo/api.php/timing");
+      const response = await fetch("https://zweb4ug.com/forteugvideo/api.php/timing", {
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
+        }
+      });
+      if (!response.ok) {
+        return res.status(response.status).json({ message: "Failed to fetch virtual timing" });
+      }
       const data = await response.json();
       res.json(data);
     } catch (err) {
