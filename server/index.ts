@@ -88,12 +88,6 @@ app.post("/admin/settle-virtual", async (req, res) => {
   }
 });
 
-// Run one settlement pass on startup
-runBackgroundSettlement(db as any).catch((e) => console.error(e));
-
-// Run one live matches fetch on startup
-fetchAndStoreLiveMatches(db as any).catch((e) => console.error(e));
-
 // Admin endpoint to trigger live fetch manually
 app.post("/admin/fetch-live", async (req, res) => {
   const token = String(req.headers["x-admin-token"] || req.query.token || "");
