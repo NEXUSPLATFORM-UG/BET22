@@ -103,7 +103,10 @@ export class DatabaseStorage implements IStorage {
     }
 
     try {
-      const response = await fetch(apiUrl);
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
+      const response = await fetch(apiUrl, { signal: controller.signal });
+      clearTimeout(timeout);
       if (!response.ok) throw new Error(`API responded with status: ${response.status}`);
       const data = await response.json();
       
@@ -163,7 +166,10 @@ export class DatabaseStorage implements IStorage {
 
   async getMatch(id: string): Promise<Match | undefined> {
     try {
-      const response = await fetch(`https://betmaster.com/api/feed/sr/matches/${id}`);
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 10000);
+      const response = await fetch(`https://betmaster.com/api/feed/sr/matches/${id}`, { signal: controller.signal });
+      clearTimeout(timeout);
       const data = await response.json();
       if (!data.match) return undefined;
       

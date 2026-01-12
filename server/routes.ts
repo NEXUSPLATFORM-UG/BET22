@@ -46,10 +46,18 @@ export async function registerRoutes(
   // Virtual Soccer Proxy
   app.get("/api/proxy/virtual-offer", async (_req, res) => {
     try {
-      const response = await fetch("https://www.fortebet.ug/api/web/v1/virtual-soccer/offer");
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
+      const response = await fetch("https://www.fortebet.ug/api/web/v1/virtual-soccer/offer", {
+        signal: controller.signal,
+        headers: { 'User-Agent': 'Mozilla/5.0' }
+      });
+      clearTimeout(timeout);
+      if (!response.ok) throw new Error(`Virtual offer HTTP ${response.status}`);
       const data = await response.json();
       res.json(data);
     } catch (err) {
+      console.error("Virtual offer proxy error:", err);
       res.status(500).json({ message: "Failed to fetch virtual offer" });
     }
   });
@@ -57,16 +65,12 @@ export async function registerRoutes(
   // Proxy for Betika live matches to avoid CORS from the browser
   app.get('/api/proxy/betika-live', async (req, res) => {
     try {
-      // Support client hints: includeAllCategories=true to request all sub_type
-      // categories, and filter=real to remove SR/ESPORT matches from the response.
       const params = new URLSearchParams(req.query as Record<string, string>);
       const includeAll = params.get('includeAllCategories') === 'true';
       const filterReal = params.get('filter') === 'real';
-      // Remove our internal hints from the forwarded query
       params.delete('includeAllCategories');
       params.delete('filter');
 
-      // If client didn't request all categories, ensure a reasonable default
       if (!includeAll && !params.has('sub_type_id')) {
         params.set('sub_type_id', '1,186,340');
       }
@@ -74,14 +78,23 @@ export async function registerRoutes(
       const target = `https://live-ug.betika.com/v1/uo/matches?${params.toString()}`;
       let data: any;
       try {
-        data = await fetchWithRetry(target);
-        // cache the last successful snapshot for fallback
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 20000);
+        const fetchRes = await fetch(target, { 
+          headers: { 
+            'Accept': 'application/json',
+            'User-Agent': 'Mozilla/5.0'
+          },
+          signal: controller.signal 
+        });
+        clearTimeout(timeout);
+        
+        if (!fetchRes.ok) throw new Error(`Betika HTTP ${fetchRes.status}`);
+        data = await fetchRes.json();
         lastSuccessfulBetikaSnapshot = { fetchedAt: Date.now(), payload: data };
       } catch (e) {
         console.error('Error fetching betika-live (upstream):', e);
-        // If we have a last successful snapshot, return it as a graceful fallback.
         if (lastSuccessfulBetikaSnapshot) {
-          console.warn('Returning last successful Betika snapshot due to upstream error');
           let payload = lastSuccessfulBetikaSnapshot.payload;
           if (filterReal) payload = filterSnapshotToReal(payload);
           return res.json({ _fallback: true, fetchedAt: lastSuccessfulBetikaSnapshot.fetchedAt, data: payload });
@@ -89,9 +102,7 @@ export async function registerRoutes(
         throw e;
       }
 
-      // Apply server-side filtering for `filter=real` if requested
       if (filterReal) data = filterSnapshotToReal(data);
-
       res.json(data);
     } catch (err) {
       console.error('Error proxying betika-live:', err);
@@ -173,7 +184,13 @@ export async function registerRoutes(
 
   app.get("/api/counters", async (_req, res) => {
     try {
-      const response = await fetch('https://betmaster.com/api/feed/sr/matches/counters?market=other');
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 10000);
+      const response = await fetch('https://betmaster.com/api/feed/sr/matches/counters?market=other', {
+        signal: controller.signal
+      });
+      clearTimeout(timeout);
+      if (!response.ok) throw new Error(`Counters HTTP ${response.status}`);
       const data = await response.json();
       res.json(data);
     } catch (error) {
