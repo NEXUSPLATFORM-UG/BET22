@@ -1,0 +1,56 @@
+index-CQX4pFBo.js:69 
+ GET https://bet-22-7qkx.vercel.app/api/matches?sport=virtual&page=1 500 (Internal Server Error)
+index-CQX4pFBo.js:69 
+ GET https://bet-22-7qkx.vercel.app/api/proxy/virtual-offer 500 (Internal Server Error)
+index-CQX4pFBo.js:69 Fetch error: Error: Failed to fetch offer
+    at j (index-CQX4pFBo.js:69:71834)
+index-CQX4pFBo.js:69 
+ GET https://bet-22-7qkx.vercel.app/api/proxy/virtual-offer 500 (Internal Server Error)
+index-CQX4pFBo.js:69 Fetch error: Error: Failed to fetch offer
+    at j (index-CQX4pFBo.js:69:71834)
+index-CQX4pFBo.js:69 
+ GET https://bet-22-7qkx.vercel.app/api/proxy/virtual-offer 500 (Internal Server Error)
+index-CQX4pFBo.js:69 Fetch error: Error: Failed to fetch offer
+    at j (index-CQX4pFBo.js:69:71834)
+
+index-CQX4pFBo.js:69 
+ GET https://bet-22-7qkx.vercel.app/api/proxy/virtual-offer 500 (Internal Server Error)
+index-CQX4pFBo.js:69 Fetch error: Error: Failed to fetch offer
+    at j (index-CQX4pFBo.js:69:71834)
+index-CQX4pFBo.js:69 
+ GET https://bet-22-7qkx.vercel.app/api/proxy/virtual-offer 500 (Internal Server Error)
+index-CQX4pFBo.js:69 Fetch error: Error: Failed to fetch offer
+    at j (index-CQX4pFBo.js:69:71834)
+index-CQX4pFBo.js:69 
+ GET https://bet-22-7qkx.vercel.app/api/proxy/virtual-offer 500 (Internal Server Error)
+index-CQX4pFBo.js:69 Fetch error: Error: Failed to fetch offer
+    at j (index-CQX4pFBo.js:69:71834)
+index-CQX4pFBo.js:69 
+ GET https://bet-22-7qkx.vercel.app/api/proxy/virtual-offer 500 (Internal Server Error)
+index-CQX4pFBo.js:69 Fetch error: Error: Failed to fetch offer
+    at j (index-CQX4pFBo.js:69:71834)
+index-CQX4pFBo.js:69 
+ GET https://bet-22-7qkx.vercel.app/api/matches?sport=virtual&isLive=true&page=1 500 (Internal Server Error)
+index-CQX4pFBo.js:69 
+ GET https://bet-22-7qkx.vercel.app/api/proxy/virtual-offer 500 (Internal Server Error)
+index-CQX4pFBo.js:69 Fetch error: Error: Failed to fetch offer
+    at j (index-CQX4pFBo.js:69:71834)
+index-CQX4pFBo.js:69 
+ GET https://bet-22-7qkx.vercel.app/api/proxy/virtual-offer 500 (Internal Server Error)
+index-CQX4pFBo.js:69 Fetch error: Error: Failed to fetch offer
+    at j (index-CQX4pFBo.js:69:71834)
+index-CQX4pFBo.js:69 
+ GET https://bet-22-7qkx.vercel.app/api/proxy/betika-live?page=1&limit=50&tab=live&sub_type_id=1%2C186%2C340&sport_id=3&sort_id=2&period_id=9&esports=false 500 (Internal Server Error)
+index-CQX4pFBo.js:69 
+ GET https://bet-22-7qkx.vercel.app/api/proxy/betika-live?page=1&limit=50&tab=live&sub_type_id=1%2C186%2C340&sport_id=3&sort_id=2&period_id=9&esports=false 500 (Internal Server Error)
+index-CQX4pFBo.js:69 
+ GET https://bet-22-7qkx.vercel.app/api/proxy/betika-live?page=1&limit=50&tab=live&sub_type_id=1%2C186%2C340&sport_id=3&sort_id=2&period_id=9&esports=false 500 (Internal Server Error)
+index-CQX4pFBo.js:69 
+ GET https://bet-22-7qkx.vercel.app/api/proxy/betika-live?page=1&limit=50&tab=live&sub_type_id=1%2C186%2C340&sport_id=3&sort_id=2&period_id=9&esports=false 500 (Internal Server Error)
+index-CQX4pFBo.js:69 
+ GET https://bet-22-7qkx.vercel.app/api/proxy/betika-live?page=1&limit=50&tab=live&sub_type_id=1%2C186%2C340&sport_id=3&sort_id=2&period_id=9&esports=false 500 (Internal Server Error)
+index-CQX4pFBo.js:69 
+ GET https://bet-22-7qkx.vercel.app/api/proxy/betika-live?page=1&limit=50&tab=live&sub_type_id=1%2C186%2C340&sport_id=3&sort_id=2&period_id=9&esports=false 500 (Internal Server Error)
+index-CQX4pFBo.js:69 
+ GET https://bet-22-7qkx.vercel.app/api/proxy/betika-live?page=1&limit=50&tab=live&sub_type_id=1%2C186%2C340&sport_id=3&sort_id=2&period_id=9&esports=false 500 (Internal Server Error)
+﻿
